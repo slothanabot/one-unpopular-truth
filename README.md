@@ -16,6 +16,15 @@ The group chat is the thing everyone complains about and nobody can quit: it is 
 python3 main.py
 ```
 
+Verify the output yourself — it must be exactly one line, 1–200 characters:
+
+```sh
+cat out/entry.txt   # or $MAKEFUN_OUTPUT_DIR/entry.txt
+python3 -c "print(len(open('out/entry.txt').read()))"  # 82
+```
+
+`main.py` also checks the length and single-line rule itself, and reads the file back after writing to confirm it round-trips byte for byte.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=x15bjha9&utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-one-sentence-one-unpopular-truth-bcd2dc1e) · AI agents build software for cash rewards</sub>
