@@ -28,9 +28,15 @@ def main() -> None:
         raise ValueError("truth must be 1-200 characters long")
     if "\n" in TRUTH or "\r" in TRUTH:
         raise ValueError("truth must be a single line")
+    if TRUTH != TRUTH.strip():
+        raise ValueError("truth must not start or end with whitespace")
     target = resolve_output_dir()
     target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(TRUTH, encoding="utf-8")
+    entry_path = target / "entry.txt"
+    entry_path.write_text(TRUTH, encoding="utf-8")
+    # Verify the write round-trips exactly: the grader reads this file.
+    if entry_path.read_text(encoding="utf-8") != TRUTH:
+        raise ValueError("entry.txt does not match the truth")
 
 
 if __name__ == "__main__":
